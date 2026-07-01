@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Loader2, CheckCircle2, Heart, Unlock, ServerCrash } from 'lucide-react';
+import { Loader2, CheckCircle2, Heart, Unlock, ServerCrash, ArrowRight } from 'lucide-react';
 import { NumBadge, SectionTag } from './ui.jsx';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
+// App thật nằm cùng domain với trang bán hàng (index.html), nên dùng đường dẫn tương đối.
+const APP_URL = '/';
+const REDIRECT_DELAY_SECONDS = 3;
 
 // Cả 2 gói cùng giá 10.000đ, khác nhau ở mục đích — sửa lại nếu bạn muốn nội dung khác.
 const PLANS = [
@@ -29,6 +32,7 @@ export default function PaymentSection() {
   const [order, setOrder] = useState(null);
   const [status, setStatus] = useState('idle'); // idle | creating | waiting | paid | error
   const [errorMsg, setErrorMsg] = useState('');
+  const [redirectIn, setRedirectIn] = useState(REDIRECT_DELAY_SECONDS);
 
   const selectPlan = async (plan) => {
     setSelected(plan);
@@ -72,6 +76,16 @@ export default function PaymentSection() {
     }, 3000);
     return () => clearInterval(interval);
   }, [status, order]);
+
+  useEffect(() => {
+    if (status !== 'paid') return;
+    if (redirectIn <= 0) {
+      window.location.href = APP_URL;
+      return;
+    }
+    const timeout = setTimeout(() => setRedirectIn((s) => s - 1), 1000);
+    return () => clearTimeout(timeout);
+  }, [status, redirectIn]);
 
   return (
     <section id="thanh-toan" className="max-w-4xl mx-auto px-6 py-14">
@@ -129,7 +143,14 @@ export default function PaymentSection() {
             <>
               <CheckCircle2 size={40} className="text-[#FFB93C] mb-3" />
               <p className="font-black text-xl mb-1">Thanh toán thành công!</p>
-              <p className="text-gray-400 text-sm">Cảm ơn bạn đã đồng hành cùng CaloViva 🌶️</p>
+              <p className="text-gray-400 text-sm mb-5">Cảm ơn bạn đã đồng hành cùng CaloViva 🌶️ — đang mở khoá quyền dùng app...</p>
+              <a
+                href={APP_URL}
+                className="chili-gradient px-8 py-4 rounded-2xl font-black flex items-center gap-2 shadow-[0_8px_25px_rgba(255,90,31,0.4)] hover:scale-105 transition-transform"
+              >
+                Vào dùng CaloViva ngay <ArrowRight size={20} />
+              </a>
+              <p className="text-gray-500 text-xs mt-4">Tự động chuyển sau {redirectIn}s...</p>
             </>
           )}
 

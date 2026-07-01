@@ -12,8 +12,11 @@ const {
   BANK_ACCOUNT_HOLDER,
 } = process.env;
 
+// Cho phép nhiều origin (dev + domain thật), cách nhau bằng dấu phẩy trong .env
+const allowedOrigins = FRONTEND_ORIGIN.split(',').map((o) => o.trim());
+
 const app = express();
-app.use(cors({ origin: FRONTEND_ORIGIN }));
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // In-memory order store. Đủ cho demo/prototype; thay bằng DB thật khi lên production.
