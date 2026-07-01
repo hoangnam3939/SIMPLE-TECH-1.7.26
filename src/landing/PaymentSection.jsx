@@ -77,15 +77,17 @@ export default function PaymentSection() {
     return () => clearInterval(interval);
   }, [status, order]);
 
+  const appUrlWithCode = order ? `${APP_URL}?code=${order.code}` : APP_URL;
+
   useEffect(() => {
     if (status !== 'paid') return;
     if (redirectIn <= 0) {
-      window.location.href = APP_URL;
+      window.location.href = appUrlWithCode;
       return;
     }
     const timeout = setTimeout(() => setRedirectIn((s) => s - 1), 1000);
     return () => clearTimeout(timeout);
-  }, [status, redirectIn]);
+  }, [status, redirectIn, appUrlWithCode]);
 
   return (
     <section id="thanh-toan" className="max-w-4xl mx-auto px-6 py-14">
@@ -145,7 +147,7 @@ export default function PaymentSection() {
               <p className="font-black text-xl mb-1">Thanh toán thành công!</p>
               <p className="text-gray-400 text-sm mb-5">Cảm ơn bạn đã đồng hành cùng CaloViva 🌶️ — đang mở khoá quyền dùng app...</p>
               <a
-                href={APP_URL}
+                href={appUrlWithCode}
                 className="chili-gradient px-8 py-4 rounded-2xl font-black flex items-center gap-2 shadow-[0_8px_25px_rgba(255,90,31,0.4)] hover:scale-105 transition-transform"
               >
                 Vào dùng CaloViva ngay <ArrowRight size={20} />
