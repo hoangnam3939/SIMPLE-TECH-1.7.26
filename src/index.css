@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chili: #FF5A1F;
+  --color-chili-dark: #E0311B;
+  --color-hot-pink: #FF2E7E;
+  --color-mango: #FFB93C;
+  --color-dark-bg: #170B0E;
+  --color-glass-bg: rgba(255, 255, 255, 0.06);
+  --color-glass-border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 1.5rem;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--color-mango), var(--color-hot-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chili-gradient {
+  background: linear-gradient(135deg, var(--color-mango) 0%, var(--color-chili) 55%, var(--color-hot-pink) 100%);
+}
+
+/* Comic speech bubble with a tail pointing left, toward the mascot avatar */
+.speech-bubble {
+  position: relative;
+  background: #FFF8F0;
+  color: #2A1200;
+  border-radius: 1.5rem;
+  border: 3px solid #170B0E;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 22px;
+  width: 22px;
+  height: 22px;
+  background: #FFF8F0;
+  border-left: 3px solid #170B0E;
+  border-bottom: 3px solid #170B0E;
+  transform: rotate(45deg);
+  border-radius: 0 0 0 4px;
+}
+
+@keyframes mascot-bounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+.mascot-bounce {
+  animation: mascot-bounce 2.2s ease-in-out infinite;
+}
